@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaad Astier — Hypnose & Présence à Besançon</title>
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sand: #F4EFE6;
+  --stone: #E2D9CC;
+  --moss: #5C7A52;
+  --bark: #2E2820;
+  --mist: #9A9188;
+  --warm: #B8845A;
+  --light-bark: #5C5147;
+  --teal-soft: #E8F2EE;
+  --teal-mid: #4A7E6E;
+  --warm-soft: #F5EDE6;
+  --grey-soft: #EDEAE4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--sand);
+  color: var(--bark);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.75;
+  font-size: 16px;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 3rem;
+  background: rgba(244,239,230,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--stone);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.nav-logo {
+  height: 32px;
+  width: auto;
+}
+.nav-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--bark);
+  font-weight: 400;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mist);
+  text-decoration: none;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--bark); }
+.nav-rdv {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bark);
+  border: 1px solid var(--bark);
+  padding: 0.45rem 1.1rem;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.nav-rdv:hover { background: var(--bark); color: var(--sand); }
+
+/* Mobile menu */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--bark);
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 60px;
+  left: 0; right: 0; bottom: 0;
+  background: var(--sand);
+  z-index: 99;
+  padding: 2rem;
+  flex-direction: column;
+  gap: 0;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bark);
+  text-decoration: none;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--stone);
+  cursor: pointer;
+  display: block;
+}
+
+/* ─── PAGES ─── */
+.page { display: none; padding-top: 60px; min-height: 100vh; animation: fadeIn 0.4s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ─── ACCUEIL ─── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 60px);
+}
+.hero-text {
+  padding: 5rem 3rem 5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 2rem;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.6rem, 4vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 1.8rem;
+  color: var(--bark);
+}
+.hero-title em { font-style: italic; color: var(--moss); }
+.hero-body {
+  font-size: 1rem;
+  color: var(--light-bark);
+  max-width: 420px;
+  margin-bottom: 2.5rem;
+  line-height: 1.85;
+}
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--stone);
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.hero-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(46,40,32,0.45) 0%, transparent 50%);
+}
+.hero-quote {
+  position: absolute;
+  bottom: 3rem;
+  left: 2.5rem;
+  right: 2.5rem;
+  z-index: 2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(244,239,230,0.92);
+  line-height: 1.65;
+  border-left: 1px solid var(--warm);
+  padding-left: 1.2rem;
+}
+.hero-quote span {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244,239,230,0.6);
+  margin-top: 0.75rem;
+}
+
+/* 3 chemins */
+.chemins {
+  padding: 5rem 3rem;
+  border-top: 1px solid var(--stone);
+}
+.chemins-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--mist);
+  text-align: center;
+  margin-bottom: 3rem;
+  letter-spacing: 0.06em;
+}
+.chemins-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--stone);
+  border: 1px solid var(--stone);
+}
+.chemin {
+  background: var(--sand);
+  padding: 2.5rem 2rem;
+  cursor: pointer;
+  transition: background 0.25s;
+  position: relative;
+}
+.chemin:hover { background: #EDE7DC; }
+.chemin-accent {
+  width: 24px;
+  height: 2px;
+  margin-bottom: 1.5rem;
+}
+.chemin h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 0.8rem;
+  line-height: 1.25;
+}
+.chemin p {
+  font-size: 0.85rem;
+  color: var(--light-bark);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+.chemin-link {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: gap 0.2s;
+}
+.chemin:hover .chemin-link { gap: 0.8rem; }
+
+/* qui je suis accueil */
+.qui-accueil {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0;
+  border-top: 1px solid var(--stone);
+}
+.qui-photo {
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+}
+.qui-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.qui-photo-label {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  z-index: 2;
+}
+.qui-text {
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.qui-text .eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 1.2rem;
+}
+.qui-text p {
+  font-size: 0.95rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+  margin-bottom: 1.1rem;
+  max-width: 480px;
+}
+
+/* premier pas */
+.premier-pas {
+  background: var(--moss);
+  color: var(--sand);
+  padding: 4rem 3rem;
+  text-align: center;
+}
+.premier-pas h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.premier-pas p {
+  font-size: 0.9rem;
+  opacity: 0.75;
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  line-height: 1.85;
+}
+.btn-light {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sand);
+  border: 1px solid rgba(244,239,230,0.45);
+  padding: 0.8rem 2rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-light:hover { background: var(--sand); color: var(--moss); }
+
+/* ─── PAGE SÉANCES ─── */
+.page-header {
+  padding: 5rem 3rem 3rem;
+  border-bottom: 1px solid var(--stone);
+  max-width: 680px;
+}
+.page-header .eyebrow, .eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.page-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.page-header h1 em { font-style: italic; color: var(--teal-mid); }
+.page-header p {
+  font-size: 0.95rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+}
+
+/* Séances with cabinet image */
+.seances-hero-split {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  border-bottom: 1px solid var(--stone);
+}
+.seances-hero-text {
+  padding: 5rem 3rem 3rem;
+}
+.seances-hero-text h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.seances-hero-text h1 em { font-style: italic; color: var(--teal-mid); }
+.seances-hero-text p {
+  font-size: 0.95rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+  max-width: 480px;
+}
+.seances-hero-img {
+  position: relative;
+  overflow: hidden;
+}
+.seances-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seances-section { padding: 4rem 3rem; }
+.seances-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+.pour-qui {
+  padding: 3rem;
+  background: var(--teal-soft);
+  margin: 0 3rem 3rem;
+  border-left: 3px solid var(--teal-mid);
+}
+.pour-qui h3 {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 1rem;
+}
+.pour-qui-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 2rem;
+}
+.pour-qui-item {
+  font-size: 0.9rem;
+  color: var(--light-bark);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.6;
+}
+.pour-qui-item::before {
+  content: '—';
+  color: var(--teal-mid);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.deroulement {
+  padding: 3rem;
+  margin: 0 3rem;
+  border: 1px solid var(--stone);
+}
+.deroulement h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+}
+.etape {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--stone);
+}
+.etape:last-child { border-bottom: none; }
+.etape-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--stone);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 32px;
+  margin-top: 2px;
+}
+.etape-content h4 {
+  font-size: 0.9rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+.etape-content p {
+  font-size: 0.83rem;
+  color: var(--light-bark);
+  line-height: 1.7;
+}
+
+.tarifs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--stone);
+  border: 1px solid var(--stone);
+  margin: 3rem;
+}
+.tarif-card {
+  background: var(--sand);
+  padding: 2rem 1.8rem;
+  position: relative;
+}
+.tarif-card.featured { background: #EDE7DC; }
+.tarif-badge {
+  position: absolute;
+  top: 1.2rem; right: 1.2rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  border: 1px solid var(--teal-mid);
+  padding: 0.15rem 0.6rem;
+}
+.tarif-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 0.4rem;
+}
+.tarif-prix {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--bark);
+  margin-bottom: 1rem;
+}
+.tarif-prix small {
+  font-size: 0.8rem;
+  color: var(--mist);
+  font-family: 'DM Sans', sans-serif;
+}
+.tarif-card ul { list-style: none; margin-bottom: 1.5rem; }
+.tarif-card ul li {
+  font-size: 0.82rem;
+  color: var(--light-bark);
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--stone);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tarif-card ul li::before { content: '—'; color: var(--mist); font-size: 0.7rem; }
+
+.btn-primary {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bark);
+  border: 1px solid var(--bark);
+  padding: 0.7rem 1.6rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--bark); color: var(--sand); }
+
+/* ─── FAQ ─── */
+.faq-section {
+  padding: 4rem 3rem;
+  border-top: 1px solid var(--stone);
+}
+.faq-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+.faq-item {
+  border-bottom: 1px solid var(--stone);
+}
+.faq-question {
+  padding: 1.2rem 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--bark);
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.5;
+}
+.faq-question::after {
+  content: '+';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--mist);
+  flex-shrink: 0;
+  margin-left: 1rem;
+  transition: transform 0.3s;
+}
+.faq-item.open .faq-question::after {
+  content: '\2212';
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding-bottom: 1.2rem;
+}
+.faq-answer p {
+  font-size: 0.88rem;
+  color: var(--light-bark);
+  line-height: 1.85;
+  max-width: 600px;
+}
+
+/* ─── PAGE MÉDITATION ─── */
+.meditation-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 50vh;
+}
+.meditation-visual {
+  position: relative;
+  overflow: hidden;
+}
+.meditation-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.meditation-text-hero {
+  padding: 5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.meditation-text-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.meditation-text-hero h1 em { font-style: italic; color: var(--teal-mid); }
+.meditation-text-hero p {
+  font-size: 0.95rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+  max-width: 440px;
+}
+
+.atelier-details {
+  padding: 4rem 3rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4rem;
+  border-top: 1px solid var(--stone);
+}
+.atelier-details p {
+  font-size: 0.92rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+.atelier-details h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.pratique-box {
+  background: var(--teal-soft);
+  border-left: 3px solid var(--teal-mid);
+  padding: 2rem;
+}
+.pratique-box h3 {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 1rem;
+}
+.pratique-item {
+  font-size: 0.85rem;
+  color: var(--light-bark);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(74,126,110,0.15);
+  display: flex;
+  gap: 0.6rem;
+  line-height: 1.6;
+}
+.pratique-item:last-child { border-bottom: none; }
+.pratique-item::before { content: '\25E6'; color: var(--teal-mid); flex-shrink: 0; }
+
+.prix-libre {
+  background: var(--stone);
+  padding: 3rem;
+  margin: 0 3rem 3rem;
+  text-align: center;
+}
+.prix-libre h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+}
+.prix-libre p {
+  font-size: 0.85rem;
+  color: var(--light-bark);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ─── PAGE CERCLES ─── */
+.cercle-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  min-height: 60vh;
+}
+.cercle-text-hero {
+  padding: 5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cercle-text-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.cercle-text-hero h1 em { font-style: italic; color: var(--warm); }
+.cercle-text-hero p {
+  font-size: 0.95rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+  max-width: 500px;
+  margin-bottom: 1rem;
+}
+.cercle-visual {
+  background: #EDE5DA;
+  position: relative;
+  overflow: hidden;
+}
+.cercle-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+.cercle-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 50%, rgba(184,132,90,0.10) 0%, transparent 65%);
+}
+
+.pas-pour-toi {
+  background: var(--warm-soft);
+  border-left: 3px solid var(--warm);
+  padding: 2.5rem 3rem;
+  margin: 0 3rem 3rem;
+}
+.pas-pour-toi h3 {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm);
+  margin-bottom: 1rem;
+}
+.pas-pour-toi p {
+  font-size: 0.9rem;
+  color: var(--light-bark);
+  line-height: 1.85;
+  margin-bottom: 0.6rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.pas-pour-toi p::before { content: '\2014'; color: var(--warm); flex-shrink: 0; }
+
+.cercle-section {
+  padding: 3rem;
+  border-top: 1px solid var(--stone);
+}
+.cercle-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.cercle-section p {
+  font-size: 0.9rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+  max-width: 600px;
+  margin-bottom: 1rem;
+}
+.cadre-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.cadre-item {
+  background: var(--grey-soft);
+  padding: 1.5rem;
+}
+.cadre-item h4 {
+  font-size: 0.82rem;
+  font-weight: 400;
+  margin-bottom: 0.4rem;
+}
+.cadre-item p {
+  font-size: 0.8rem;
+  color: var(--mist);
+  margin: 0;
+}
+
+.premier-cercle {
+  background: var(--bark);
+  color: var(--sand);
+  padding: 4rem 3rem;
+  text-align: center;
+}
+.premier-cercle h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.premier-cercle p {
+  font-size: 0.88rem;
+  opacity: 0.65;
+  max-width: 420px;
+  margin: 0 auto 2rem;
+  line-height: 1.85;
+}
+
+/* ─── PAGE À PROPOS ─── */
+.apropos-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  min-height: calc(100vh - 60px);
+}
+.apropos-photo {
+  position: relative;
+  overflow: hidden;
+}
+.apropos-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.apropos-photo-caption {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  right: 2rem;
+  z-index: 2;
+}
+.apropos-photo::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(46,40,32,0.5), transparent);
+}
+.apropos-photo-caption p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgba(244,239,230,0.9);
+  border-left: 1px solid var(--warm);
+  padding-left: 1rem;
+  line-height: 1.6;
+}
+.apropos-text {
+  padding: 5rem 3.5rem;
+  overflow-y: auto;
+}
+.apropos-text h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 2rem;
+}
+.apropos-text h1 em { font-style: italic; color: var(--warm); }
+.apropos-text p {
+  font-size: 0.93rem;
+  color: var(--light-bark);
+  line-height: 1.95;
+  margin-bottom: 1.3rem;
+  max-width: 520px;
+}
+.apropos-valeurs {
+  margin: 2.5rem 0;
+  border-top: 1px solid var(--stone);
+  padding-top: 2rem;
+}
+.valeur {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+  align-items: flex-start;
+}
+.valeur-dash {
+  width: 20px;
+  height: 1px;
+  background: var(--warm);
+  margin-top: 11px;
+  flex-shrink: 0;
+}
+.valeur-text {
+  font-size: 0.88rem;
+  color: var(--light-bark);
+  line-height: 1.75;
+}
+.valeur-text strong {
+  font-weight: 400;
+  color: var(--bark);
+}
+.certification {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--grey-soft);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.certification img {
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+}
+.certification-text {
+  font-size: 0.8rem;
+  color: var(--mist);
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+
+/* ─── PAGE BLOG ─── */
+.blog-header {
+  padding: 5rem 3rem 3rem;
+  border-bottom: 1px solid var(--stone);
+}
+.blog-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.blog-header h1 em { font-style: italic; color: var(--moss); }
+.blog-header p {
+  font-size: 0.95rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+  max-width: 520px;
+}
+
+.blog-grid {
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--stone);
+  border: 1px solid var(--stone);
+  margin: 0 3rem;
+}
+.blog-card {
+  background: var(--sand);
+  padding: 2.5rem 2rem;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.blog-card:hover { background: #EDE7DC; }
+.blog-card-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 0.8rem;
+  display: inline-block;
+}
+.blog-card-tag.meditation { color: var(--mist); }
+.blog-card-tag.cercle { color: var(--warm); }
+.blog-card-tag.reflexion { color: var(--warm); }
+.blog-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+.blog-card p {
+  font-size: 0.85rem;
+  color: var(--light-bark);
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+}
+.blog-card-date {
+  font-size: 0.7rem;
+  color: var(--mist);
+  letter-spacing: 0.06em;
+}
+.blog-card-read {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  transition: gap 0.2s;
+}
+.blog-card:hover .blog-card-read { gap: 0.8rem; }
+
+/* Blog article view */
+.blog-article {
+  max-width: 640px;
+  padding: 4rem 3rem;
+}
+.blog-article-back {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mist);
+  cursor: pointer;
+  margin-bottom: 2rem;
+  display: inline-block;
+  text-decoration: none;
+}
+.blog-article-back:hover { color: var(--bark); }
+.blog-article h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.blog-article .blog-meta {
+  font-size: 0.75rem;
+  color: var(--mist);
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--stone);
+}
+.blog-article p {
+  font-size: 0.95rem;
+  color: var(--light-bark);
+  line-height: 2;
+  margin-bottom: 1.3rem;
+}
+.blog-article h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin: 2rem 0 1rem;
+}
+
+/* Newsletter */
+.newsletter-section {
+  background: var(--grey-soft);
+  padding: 3rem;
+  margin: 3rem;
+  text-align: center;
+}
+.newsletter-section h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  margin-bottom: 0.6rem;
+}
+.newsletter-section p {
+  font-size: 0.85rem;
+  color: var(--light-bark);
+  max-width: 420px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.8;
+}
+.newsletter-form {
+  display: flex;
+  gap: 0;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.newsletter-form input {
+  flex: 1;
+  background: var(--sand);
+  border: 1px solid var(--stone);
+  border-right: none;
+  padding: 0.7rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--bark);
+  outline: none;
+}
+.newsletter-form input:focus { border-color: var(--bark); }
+.newsletter-form button {
+  background: var(--bark);
+  color: var(--sand);
+  border: 1px solid var(--bark);
+  padding: 0.7rem 1.3rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.newsletter-form button:hover { background: var(--light-bark); }
+
+/* ─── PAGE CONTACT ─── */
+.contact-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 60px);
+}
+.contact-text {
+  padding: 5rem 3rem;
+  border-right: 1px solid var(--stone);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.contact-text h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.contact-text h1 em { font-style: italic; color: var(--warm); }
+.contact-text p {
+  font-size: 0.92rem;
+  color: var(--light-bark);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+  max-width: 420px;
+}
+.contact-info { margin-top: 1.5rem; }
+.contact-info-item {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--stone);
+  font-size: 0.85rem;
+}
+.contact-info-item:last-child { border-bottom: none; }
+.contact-info-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mist);
+  width: 80px;
+  flex-shrink: 0;
+}
+.contact-info-val { color: var(--bark); }
+.contact-info-val a { color: var(--bark); text-decoration: none; }
+.contact-info-val a:hover { text-decoration: underline; }
+
+.contact-form-area {
+  padding: 5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.contact-form-area h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+.contact-form-area .sub {
+  font-size: 0.82rem;
+  color: var(--mist);
+  margin-bottom: 2rem;
+}
+.form-group { margin-bottom: 1.2rem; }
+.form-group label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 0.4rem;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--stone);
+  padding: 0.6rem 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--bark);
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-bottom-color: var(--bark); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+/* Calendly section */
+.calendly-section {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--stone);
+}
+.calendly-section h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+.calendly-section .sub {
+  font-size: 0.82rem;
+  color: var(--mist);
+  margin-bottom: 1.5rem;
+}
+.btn-calendly {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sand);
+  background: var(--teal-mid);
+  border: 1px solid var(--teal-mid);
+  padding: 0.8rem 1.8rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-calendly:hover { background: #3D6A5C; border-color: #3D6A5C; }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 2.5rem 3rem;
+  border-top: 1px solid var(--stone);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--mist);
+  letter-spacing: 0.04em;
+}
+footer a { color: var(--mist); text-decoration: none; }
+footer a:hover { color: var(--bark); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 0.8rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero, .qui-accueil, .meditation-intro, .cercle-hero,
+  .apropos-hero, .contact-page, .seances-hero-split { grid-template-columns: 1fr; }
+  .hero-visual, .meditation-visual, .cercle-visual,
+  .apropos-photo, .seances-hero-img { min-height: 260px; max-height: 340px; }
+  .hero-text, .meditation-text-hero, .cercle-text-hero,
+  .apropos-text, .contact-text, .contact-form-area,
+  .seances-hero-text { padding: 3rem 1.5rem; }
+  .chemins { padding: 3rem 1.5rem; }
+  .chemins-grid { grid-template-columns: 1fr; }
+  .atelier-details { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+  .tarifs-grid { grid-template-columns: 1fr; margin: 2rem 1.5rem; }
+  .seances-section, .cercle-section, .faq-section { padding: 3rem 1.5rem; }
+  .pour-qui, .pas-pour-toi, .prix-libre, .newsletter-section { margin: 0 1.5rem 2rem; }
+  .pour-qui-grid, .cadre-grid { grid-template-columns: 1fr; }
+  .deroulement { margin: 0 1.5rem; }
+  .blog-grid { grid-template-columns: 1fr; margin: 0 1.5rem; }
+  .blog-header { padding: 3rem 1.5rem; }
+  .blog-article { padding: 3rem 1.5rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-form input { border-right: 1px solid var(--stone); border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" onclick="showPage('accueil')">
+    <img src="images/logo.svg" alt="Logo Galaad Astier" class="nav-logo">
+    <span class="nav-name">Galaad Astier</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('seances')" id="nav-seances">Séances</a></li>
+    <li><a onclick="showPage('meditation')" id="nav-meditation">Méditation</a></li>
+    <li><a onclick="showPage('cercles')" id="nav-cercles">Cercles d'hommes</a></li>
+    <li><a onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+    <li><a onclick="showPage('apropos')" id="nav-apropos">À propos</a></li>
+    <li><a class="nav-rdv" onclick="showPage('contact')">Prendre contact</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showPage('accueil'); closeMobile()">Accueil</a>
+  <a onclick="showPage('seances'); closeMobile()">Séances d'hypnose</a>
+  <a onclick="showPage('meditation'); closeMobile()">Méditation</a>
+  <a onclick="showPage('cercles'); closeMobile()">Cercles d'hommes</a>
+  <a onclick="showPage('blog'); closeMobile()">Blog</a>
+  <a onclick="showPage('apropos'); closeMobile()">À propos</a>
+  <a onclick="showPage('contact'); closeMobile()">Prendre contact</a>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE ACCUEIL
+══════════════════════════════════════ -->
+<div id="page-accueil" class="page active">
+
+  <div class="hero">
+    <div class="hero-text">
+      <span class="hero-eyebrow">Hypnose · Méditation · Cercles d'hommes — Besançon</span>
+      <h1 class="hero-title">
+        Vous sentez que quelque<br>chose doit bouger. Vous ne<br>savez juste pas encore <em>comment.</em>
+      </h1>
+      <p class="hero-body">
+        Quand quelque chose en vous est bloqué, épuisé, ou cherche simplement plus de présence — c'est par là que commence le travail. Pas à pas, à votre rythme.
+      </p>
+      <a class="btn-primary" onclick="showPage('contact')">Prendre contact →</a>
+    </div>
+    <div class="hero-visual">
+      <img src="images/portrait.jpeg" alt="Galaad Astier, praticien en hypnose à Besançon">
+      <div class="hero-quote">
+        "Il ne s'agit pas de tout comprendre. Il s'agit de trouver un peu plus d'espace pour respirer."
+        <span>Galaad Astier</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chemins">
+    <p class="chemins-title">Par où souhaitez-vous commencer ?</p>
+    <div class="chemins-grid">
+      <div class="chemin" onclick="showPage('seances')">
+        <div class="chemin-accent" style="background: var(--teal-mid);"></div>
+        <h3>Vous traversez une période difficile</h3>
+        <p>Surcharge émotionnelle, blocage intérieur, séparation, perte de sens. L'hypnose permet d'explorer autrement ce que vous portez — et de retrouver un chemin.</p>
+        <span class="chemin-link" style="color: var(--teal-mid);">Séances d'hypnose →</span>
+      </div>
+      <div class="chemin" onclick="showPage('meditation')">
+        <div class="chemin-accent" style="background: var(--mist);"></div>
+        <h3>Vous cherchez plus de présence au quotidien</h3>
+        <p>Ateliers de méditation ouverts à tous, sans expérience nécessaire. Un cadre doux pour découvrir ou approfondir la pratique, en groupe, chaque mois à Besançon.</p>
+        <span class="chemin-link" style="color: var(--mist);">Ateliers de méditation →</span>
+      </div>
+      <div class="chemin" onclick="showPage('cercles')">
+        <div class="chemin-accent" style="background: var(--warm);"></div>
+        <h3>Vous cherchez un espace entre hommes</h3>
+        <p>Pas de thérapie. Pas de développement personnel. Juste un cercle où prendre du recul, parler en confiance, et se retrouver avec d'autres hommes engagés dans la même démarche.</p>
+        <span class="chemin-link" style="color: var(--warm);">Cercles d'hommes →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="qui-accueil">
+    <div class="qui-photo">
+      <img src="images/portrait-full.jpeg" alt="Galaad Astier dans son cabinet à Besançon">
+      <span class="qui-photo-label">Galaad Astier — Besançon</span>
+    </div>
+    <div class="qui-text">
+      <span class="eyebrow">Qui je suis</span>
+      <p>Je suis praticien en hypnose éricksonienne, certifié de l'ARCHE — l'une des écoles de référence en Europe pour l'hypnose d'accompagnement.</p>
+      <p>Ce qui m'intéresse, c'est moins de "réparer" quelque chose que d'ouvrir un espace. Un espace où ce qui est bloqué peut se déplacer, à son rythme. Où ce qui cherche à se dire peut enfin s'entendre.</p>
+      <p>Mon approche est ancrée dans l'hypnose éricksonienne, enrichie par des pratiques contemplatives comme la méditation. Elle est douce, directe, et profondément respectueuse de là où vous en êtes.</p>
+      <a class="btn-primary" onclick="showPage('apropos')" style="margin-top: 1rem; display: inline-block;">En savoir plus →</a>
+    </div>
+  </div>
+
+  <div class="premier-pas">
+    <h2>Pas sûr par où commencer ?</h2>
+    <p>On peut se parler 20 minutes — sans engagement, juste pour voir si mon approche vous correspond. Vous posez vos questions, je vous explique comment je travaille. Et vous décidez ensuite.</p>
+    <a class="btn-light" onclick="showPage('contact')">Prendre contact →</a>
+  </div>
+
+  <footer>
+    <span>© 2025 Galaad Astier — Praticien en hypnose éricksonienne, Besançon</span>
+    <span>4 Pl. du Maréchal de Lattre de Tassigny, 25000 Besançon &nbsp;·&nbsp; <a href="tel:0640641871">06 40 64 18 71</a></span>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE SÉANCES
+══════════════════════════════════════ -->
+<div id="page-seances" class="page">
+
+  <div class="seances-hero-split">
+    <div class="seances-hero-text">
+      <span class="eyebrow">Hypnose éricksonienne</span>
+      <h1>Un espace pour explorer ce que vous <em>portez.</em></h1>
+      <p>Vous n'avez pas besoin de savoir exactement ce qui ne va pas, ni d'avoir une demande parfaitement formulée. Il suffit d'une envie que quelque chose change — et de la curiosité pour explorer autrement.</p>
+    </div>
+    <div class="seances-hero-img">
+      <img src="images/cabinet.jpg" alt="Cabinet d'hypnose à Besançon — un espace calme et accueillant">
+    </div>
+  </div>
+
+  <div class="pour-qui">
+    <h3>Quelques situations qui amènent à consulter</h3>
+    <div class="pour-qui-grid">
+      <div class="pour-qui-item">Vous repartez chaque soir vidé·e, sans énergie pour rien d'autre</div>
+      <div class="pour-qui-item">Vous savez que quelque chose doit changer, mais vous ne savez pas par où commencer</div>
+      <div class="pour-qui-item">Une séparation, un deuil, un choc qui ne passe pas</div>
+      <div class="pour-qui-item">Vous avez l'impression de vous perdre dans les attentes des autres</div>
+      <div class="pour-qui-item">Une reconversion, une décision difficile, un sens qui manque</div>
+      <div class="pour-qui-item">Un blocage intérieur diffus, sans nom précis</div>
+    </div>
+  </div>
+
+  <div class="seances-section">
+    <h2>Comment se déroule une séance</h2>
+  </div>
+
+  <div class="deroulement" style="margin: 0 3rem 3rem;">
+    <h3>Trois temps, un seul fil</h3>
+    <div class="etape">
+      <span class="etape-num">1</span>
+      <div class="etape-content">
+        <h4>On pose les mots</h4>
+        <p>La séance commence par un temps d'échange libre. Vous dites ce qui vous amène, ce que vous ressentez, ce que vous cherchez — même si c'est flou. Ce moment permet de clarifier ensemble ce sur quoi on va travailler.</p>
+      </div>
+    </div>
+    <div class="etape">
+      <span class="etape-num">2</span>
+      <div class="etape-content">
+        <h4>On entre dans l'hypnose</h4>
+        <p>Progressivement, à votre rythme, vous entrez dans un état de conscience particulier. Vous restez pleinement présent — ce n'est pas du sommeil, ni de la perte de contrôle. C'est un espace où les résistances habituelles s'allègent.</p>
+      </div>
+    </div>
+    <div class="etape">
+      <span class="etape-num">3</span>
+      <div class="etape-content">
+        <h4>On explore en profondeur</h4>
+        <p>C'est là que le travail se fait — souvent de façon surprenante, toujours respectueuse de ce que vous êtes prêt à traverser. Chaque séance est unique. Je m'adapte à vous, pas l'inverse.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="seances-section" style="padding-top: 0;">
+    <h2>Les formules</h2>
+  </div>
+
+  <div class="tarifs-grid">
+    <div class="tarif-card">
+      <h3>Séance 1h</h3>
+      <div class="tarif-prix">60 € <small>/ séance</small></div>
+      <ul>
+        <li>En cabinet à Besançon</li>
+        <li>Idéal pour commencer</li>
+        <li>Travail ciblé, rythme régulier</li>
+      </ul>
+      <a class="btn-primary" onclick="showPage('contact')">Prendre rendez-vous</a>
+    </div>
+    <div class="tarif-card featured">
+      <span class="tarif-badge">Recommandé</span>
+      <h3>Pack Traversée</h3>
+      <div class="tarif-prix">165 € <small>/ 3 séances</small></div>
+      <ul>
+        <li>3 séances d'1h (au lieu de 180€)</li>
+        <li>Suivi par email entre les séances</li>
+        <li>Bilan à l'issue du parcours</li>
+        <li>Un arc complet, pas des séances isolées</li>
+      </ul>
+      <a class="btn-primary" onclick="showPage('contact')">Prendre rendez-vous</a>
+    </div>
+    <div class="tarif-card">
+      <h3>Séance 1h30</h3>
+      <div class="tarif-prix">90 € <small>/ séance</small></div>
+      <ul>
+        <li>En cabinet ou en ligne</li>
+        <li>Pour approfondir un point précis</li>
+        <li>Ou traverser un moment intense</li>
+      </ul>
+      <a class="btn-primary" onclick="showPage('contact')">Prendre rendez-vous</a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2>Questions fréquentes</h2>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Est-ce que l'hypnose fonctionne vraiment ? Est-ce que je vais « perdre le contrôle » ?</button>
+      <div class="faq-answer">
+        <p>Non, vous ne perdez jamais le contrôle. L'hypnose éricksonienne est un état naturel de conscience modifiée — comme quand vous êtes absorbé dans un film ou une rêverie. Vous restez conscient, vous entendez tout, et vous pouvez interrompre la séance à tout moment. C'est un état de grande réceptivité, pas de soumission.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Combien de séances sont nécessaires ?</button>
+      <div class="faq-answer">
+        <p>Il n'y a pas de nombre fixe. Certaines personnes viennent pour une seule séance, d'autres pour un suivi de quelques mois. En général, un travail en 3 à 5 séances permet d'aller en profondeur sur un sujet. On en discute ensemble dès le départ, et on ajuste au fil du chemin.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Est-ce que ça peut se faire en ligne ?</button>
+      <div class="faq-answer">
+        <p>Oui, les séances en visio fonctionnent très bien. Le processus est le même — seul le cadre change. Il vous suffit d'un endroit calme, d'un casque et d'une connexion stable. Les séances d'1h30 sont particulièrement adaptées à ce format.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Et si je ne suis pas « hypnotisable » ?</button>
+      <div class="faq-answer">
+        <p>Tout le monde est hypnotisable — c'est une capacité naturelle du cerveau. Ce qui varie, c'est la façon d'y entrer. Certains y vont vite, d'autres ont besoin de plus de temps. Mon rôle, c'est justement de trouver la porte qui vous convient, à votre rythme.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Est-ce remboursé par la sécurité sociale ou les mutuelles ?</button>
+      <div class="faq-answer">
+        <p>L'hypnose n'est pas prise en charge par la sécurité sociale. En revanche, certaines mutuelles remboursent une partie des séances dans le cadre des « médecines douces » ou « thérapies complémentaires ». Je vous fournis une facture que vous pouvez transmettre à votre mutuelle.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Quelle est la différence entre l'hypnose éricksonienne et l'hypnose de spectacle ?</button>
+      <div class="faq-answer">
+        <p>Rien à voir. L'hypnose de spectacle repose sur la suggestion directe et la mise en scène — c'est du divertissement. L'hypnose éricksonienne est une approche thérapeutique douce qui respecte votre rythme. Il n'y a pas de claquement de doigts, pas de perte de mémoire, pas de manipulation. C'est un espace de travail intérieur, pas un show.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="premier-pas">
+    <h2>Une question avant de commencer ?</h2>
+    <p>Un appel de 20 minutes, gratuit et sans engagement, pour voir si mon approche vous correspond. Vous décidez ensuite.</p>
+    <a class="btn-light" onclick="showPage('contact')">Me contacter →</a>
+  </div>
+
+  <footer>
+    <span>© 2025 Galaad Astier — Besançon</span>
+    <span><a href="tel:0640641871">06 40 64 18 71</a> &nbsp;·&nbsp; <a href="mailto:astiergalaad@gmail.com">astiergalaad@gmail.com</a></span>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE MÉDITATION
+══════════════════════════════════════ -->
+<div id="page-meditation" class="page">
+
+  <div class="meditation-intro">
+    <div class="meditation-visual">
+      <img src="images/meditation-room.jpeg" alt="Salle de méditation — Centre Shambhala, Besançon">
+    </div>
+    <div class="meditation-text-hero">
+      <span class="eyebrow">Ateliers mensuels · Besançon</span>
+      <h1>Apprendre à <em>se poser.</em><br>Simplement.</h1>
+      <p style="margin-top:1.2rem;">La méditation n'est pas une technique à maîtriser. C'est une façon de s'asseoir avec ce qui est là — les pensées, les sensations, le silence. Ces ateliers vous invitent à explorer cela, sans objectif de performance.</p>
+      <p>Ouverts à toutes et tous. Aucun niveau nécessaire. Les débutants sont les bienvenus.</p>
+    </div>
+  </div>
+
+  <div class="atelier-details">
+    <div>
+      <h2>Ce qui se passe pendant un atelier</h2>
+      <p>Chaque atelier dure environ 1h30 et suit un rythme simple : un temps d'accueil, une ou plusieurs pratiques guidées, un moment de silence, puis un échange autour de ce qui a été vécu.</p>
+      <p>Il n'y a pas de bon ou mauvais ressenti. Pas de norme à atteindre. Ce qui compte, c'est d'être là, et de laisser venir ce qui vient.</p>
+      <p>Les ateliers accueillent une dizaine de personnes au maximum — volontairement restreint, pour que chacun ait la place d'être vraiment présent.</p>
+      <p>Ils se tiennent chaque mois au <strong>Centre de méditation Shambhala</strong>, 14B rue Suard, Besançon.</p>
+    </div>
+    <div>
+      <div class="pratique-box">
+        <h3>Déroulement type</h3>
+        <div class="pratique-item">Accueil et présentation</div>
+        <div class="pratique-item">Pratique(s) de méditation guidée</div>
+        <div class="pratique-item">Temps de silence</div>
+        <div class="pratique-item">Échange autour de l'expérience</div>
+        <div class="pratique-item">Durée : environ 1h30</div>
+        <div class="pratique-item">10 personnes maximum</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prix-libre">
+    <h3>Participation à prix libre</h3>
+    <p>Les ateliers sont proposés à prix libre jusqu'en septembre. Chacun donne ce qu'il peut, ce qui lui semble juste. Cette approche permet à chacun de venir, quelle que soit sa situation.</p>
+  </div>
+
+  <div class="premier-pas" style="background: var(--teal-mid);">
+    <h2>Rejoindre le prochain atelier</h2>
+    <p>Les places sont limitées à une dizaine de personnes. Si vous souhaitez participer au prochain atelier, écrivez-moi pour vous inscrire.</p>
+    <a class="btn-light" onclick="showPage('contact')">S'inscrire →</a>
+  </div>
+
+  <footer>
+    <span>© 2025 Galaad Astier — Besançon</span>
+    <span>Centre Shambhala, 14B rue Suard, 25000 Besançon</span>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE CERCLES D'HOMMES
+══════════════════════════════════════ -->
+<div id="page-cercles" class="page">
+
+  <div class="cercle-hero">
+    <div class="cercle-text-hero">
+      <span class="eyebrow">Cercles d'hommes · Besançon</span>
+      <h1>Vous n'avez pas forcément envie<br>d'en parler à vos <em>amis.</em></h1>
+      <p style="margin-top:1rem;">Vous n'êtes pas sûr de vouloir consulter un psy. Mais quelque chose en vous cherche un espace pour poser ce que vous portez.</p>
+      <p>C'est ce que le cercle propose. Rien de plus, rien de moins.</p>
+    </div>
+    <div class="cercle-visual">
+      <img src="images/watercolor.jpg" alt="Paysage aquarelle">
+    </div>
+  </div>
+
+  <div class="pas-pour-toi">
+    <h3>Le cercle, c'est pour vous si…</h3>
+    <p>Vous traversez une période de questionnement — professionnel, relationnel, personnel</p>
+    <p>Vous voulez prendre du recul sur certains schémas qui se répètent</p>
+    <p>Vous cherchez à mieux vous positionner dans vos relations — couple, paternité, amitié</p>
+    <p>Vous souhaitez rencontrer d'autres hommes engagés dans une démarche honnête</p>
+    <p>Vous êtes simplement curieux de vivre l'expérience</p>
+  </div>
+
+  <div class="cercle-section">
+    <h2>Ce que le cercle n'est pas</h2>
+    <p>Ce n'est pas un groupe de thérapie. Pas un cercle de développement personnel avec des exercices à la maison. Pas un espace militant sur la masculinité.</p>
+    <p>C'est un espace structuré — avec un cadre clair et bienveillant — où chacun peut prendre la parole librement, écouter sans interrompre, et repartir avec un peu plus de clarté sur ce qu'il vit.</p>
+  </div>
+
+  <div class="cercle-section">
+    <h2>Comment ça se passe</h2>
+    <p>Un cercle dure environ 2 heures. Il comprend un temps d'accueil, des tours de parole structurés, et parfois des exercices courts pour aller un peu plus loin. Le cadre repose sur quelques principes simples.</p>
+    <div class="cadre-grid">
+      <div class="cadre-item">
+        <h4>Confidentialité</h4>
+        <p>Ce qui se dit dans le cercle reste dans le cercle.</p>
+      </div>
+      <div class="cadre-item">
+        <h4>Liberté de parole</h4>
+        <p>On peut parler ou choisir de garder le silence.</p>
+      </div>
+      <div class="cadre-item">
+        <h4>Non-interruption</h4>
+        <p>Chacun parle pour lui-même, sans être jugé ni conseillé.</p>
+      </div>
+      <div class="cadre-item">
+        <h4>Bienveillance</h4>
+        <p>Pas de compétition, pas de performance. Juste de la présence.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cercle-section">
+    <h2>Le premier cercle est gratuit</h2>
+    <p>Parce que le meilleur moyen de comprendre ce que c'est, c'est de venir. Vous participez une fois, sans engagement, pour voir si ça vous convient. Vous décidez ensuite si vous continuez.</p>
+    <p style="color: var(--mist); font-size: 0.82rem; margin-top: 1rem;">Le premier groupe débutera dès que les participants seront réunis. Contactez-moi pour vous positionner.</p>
+    <a class="btn-primary" onclick="showPage('contact')" style="margin-top: 1.5rem; display: inline-block;">Me contacter →</a>
+  </div>
+
+  <div class="premier-cercle">
+    <h2>Prêt à essayer ?</h2>
+    <p>Un court échange téléphonique suffit. Vous posez vos questions, je vous explique comment ça fonctionne. Et vous décidez en toute liberté.</p>
+    <a class="btn-light" onclick="showPage('contact')">Prendre contact →</a>
+  </div>
+
+  <footer>
+    <span>© 2025 Galaad Astier — Besançon</span>
+    <span><a href="tel:0640641871">06 40 64 18 71</a></span>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE BLOG
+══════════════════════════════════════ -->
+<div id="page-blog" class="page">
+
+  <div class="blog-header">
+    <span class="eyebrow">Réflexions & pratiques</span>
+    <h1>Le <em>journal</em> de bord.</h1>
+    <p>Des réflexions sur l'hypnose, la méditation, la présence. Pas de recettes miracles — juste des pistes, des questions, et parfois des réponses.</p>
+  </div>
+
+  <!-- Newsletter signup -->
+  <div class="newsletter-section">
+    <h3>Recevoir les prochains articles</h3>
+    <p>Une lettre par mois, pas plus. Des réflexions sur la présence, l'hypnose, et ce qui m'anime dans ma pratique.</p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletter-email" placeholder="votre@email.fr">
+      <button onclick="subscribeNewsletter()">S'inscrire</button>
+    </div>
+    <p id="newsletter-msg" style="margin-top: 0.8rem; font-size: 0.8rem; display: none;"></p>
+  </div>
+
+  <!-- Blog listing -->
+  <div class="blog-grid" id="blog-listing">
+
+    <div class="blog-card" onclick="showArticle('article-1')">
+      <span class="blog-card-tag">Hypnose</span>
+      <h2>Ce que l'hypnose n'est pas</h2>
+      <p>Beaucoup de gens arrivent en séance avec des images de spectacle en tête. Voici ce qui se passe vraiment — et pourquoi c'est si différent.</p>
+      <span class="blog-card-date">Mars 2025 · 4 min de lecture</span>
+      <span class="blog-card-read">Lire →</span>
+    </div>
+
+    <div class="blog-card" onclick="showArticle('article-2')">
+      <span class="blog-card-tag meditation">Méditation</span>
+      <h2>Méditer, ce n'est pas « ne penser à rien »</h2>
+      <p>L'idée qu'il faudrait vider son esprit est le plus grand malentendu sur la méditation. Ce qui compte, c'est tout autre chose.</p>
+      <span class="blog-card-date">Février 2025 · 3 min de lecture</span>
+      <span class="blog-card-read">Lire →</span>
+    </div>
+
+    <div class="blog-card" onclick="showArticle('article-3')">
+      <span class="blog-card-tag cercle">Cercles d'hommes</span>
+      <h2>Pourquoi un cercle d'hommes, et pas juste un dîner entre potes ?</h2>
+      <p>Parce que certaines choses ne se disent pas autour d'une bière. Et parce qu'il y a une différence entre parler et être entendu.</p>
+      <span class="blog-card-date">Janvier 2025 · 5 min de lecture</span>
+      <span class="blog-card-read">Lire →</span>
+    </div>
+
+    <div class="blog-card" onclick="showArticle('article-4')">
+      <span class="blog-card-tag reflexion">Réflexion</span>
+      <h2>L'espace entre le stimulus et la réponse</h2>
+      <p>Viktor Frankl parlait d'un espace entre ce qui nous arrive et notre réaction. L'hypnose et la méditation sont des manières d'élargir cet espace.</p>
+      <span class="blog-card-date">Décembre 2024 · 4 min de lecture</span>
+      <span class="blog-card-read">Lire →</span>
+    </div>
+  </div>
+
+  <!-- Article views (hidden by default) -->
+  <div class="blog-article" id="article-1" style="display:none;">
+    <a class="blog-article-back" onclick="backToBlog()">← Retour au blog</a>
+    <h1>Ce que l'hypnose n'est pas</h1>
+    <div class="blog-meta">Mars 2025 · 4 min de lecture · Hypnose</div>
+    <p>Quand je dis que je suis hypnothérapeute, la réaction la plus fréquente c'est un mélange de curiosité et de méfiance. Les gens pensent au spectacle, aux claquements de doigts, à la perte de contrôle.</p>
+    <p>Et je les comprends. L'image de l'hypnose dans la culture populaire est tellement éloignée de ce que je pratique que ça pourrait presque être deux métiers différents.</p>
+    <h2>L'hypnose éricksonienne, c'est quoi alors ?</h2>
+    <p>C'est un état naturel de conscience modifiée. Vous l'avez déjà vécu des dizaines de fois — en conduisant sans penser à la route, en étant absorbé par un livre, en rêvassant devant une fenêtre. Cet état-là, c'est de l'hypnose.</p>
+    <p>Ce que je fais en séance, c'est vous accompagner volontairement dans cet état pour travailler sur ce qui vous préoccupe. Vous restez conscient, vous entendez tout, et vous pouvez revenir à tout moment.</p>
+    <h2>Ce qui change</h2>
+    <p>Dans cet état, les résistances habituelles du mental s'allègent. On accède à des ressources, des images, des sensations qui sont habituellement couvertes par le bruit de la pensée. C'est là que le travail commence — pas dans la tête, mais dans l'expérience.</p>
+    <p>Et c'est ça qui surprend souvent les gens après une première séance : ce n'est pas spectaculaire, mais c'est profond. Et les effets se déploient souvent dans les jours qui suivent.</p>
+  </div>
+
+  <div class="blog-article" id="article-2" style="display:none;">
+    <a class="blog-article-back" onclick="backToBlog()">← Retour au blog</a>
+    <h1>Méditer, ce n'est pas « ne penser à rien »</h1>
+    <div class="blog-meta">Février 2025 · 3 min de lecture · Méditation</div>
+    <p>C'est probablement l'objection que j'entends le plus souvent : « J'ai essayé de méditer, mais je n'arrive pas à ne penser à rien. »</p>
+    <p>La bonne nouvelle, c'est que personne n'y arrive. Et que ce n'est pas le but.</p>
+    <h2>Alors c'est quoi, le but ?</h2>
+    <p>Méditer, c'est observer ce qui se passe en vous — les pensées, les sensations, les émotions — sans essayer de les contrôler. C'est apprendre à être présent à ce qui est là, même si ce qui est là est agité, douloureux, ou juste ennuyeux.</p>
+    <p>Le but n'est pas de faire le vide. C'est de changer votre relation à ce qui se passe en vous. Au lieu de vous identifier à chaque pensée, vous apprenez à les regarder passer — comme des nuages dans un ciel.</p>
+    <h2>Par où commencer</h2>
+    <p>Par s'asseoir. Cinq minutes. Et observer sa respiration. Quand l'esprit part (et il partira), on le ramène gentiment. C'est tout. C'est simple. Et c'est suffisant.</p>
+  </div>
+
+  <div class="blog-article" id="article-3" style="display:none;">
+    <a class="blog-article-back" onclick="backToBlog()">← Retour au blog</a>
+    <h1>Pourquoi un cercle d'hommes, et pas juste un dîner entre potes ?</h1>
+    <div class="blog-meta">Janvier 2025 · 5 min de lecture · Cercles d'hommes</div>
+    <p>La question revient souvent. Et elle est légitime. Après tout, on peut parler avec ses amis, non ?</p>
+    <p>Oui, bien sûr. Mais il y a des choses qu'on ne dit pas à ses amis. Pas parce qu'on ne leur fait pas confiance — mais parce que les rôles sont déjà distribués, les attentes sont là, et on ne veut pas changer la dynamique.</p>
+    <h2>Le cercle offre autre chose</h2>
+    <p>Un cercle d'hommes, c'est un espace sans rôle. Vous n'êtes ni le père, ni le mari, ni le collègue, ni l'ami. Vous êtes juste un homme qui prend la parole pour dire ce qu'il porte — sans filtre, sans jugement, sans conseil.</p>
+    <p>Et c'est cette absence de rôle qui libère la parole. On dit des choses qu'on ne dirait nulle part ailleurs. Pas parce qu'elles sont secrètes — mais parce qu'il n'y avait pas d'espace pour les dire.</p>
+    <h2>Ce que ça change</h2>
+    <p>Les hommes qui participent régulièrement à un cercle rapportent souvent la même chose : une forme de soulagement. Le sentiment de ne plus être seuls avec ce qu'ils portent. Et une clarté nouvelle sur ce qu'ils vivent — comme si le fait de dire les choses à voix haute les rendait plus lisibles.</p>
+  </div>
+
+  <div class="blog-article" id="article-4" style="display:none;">
+    <a class="blog-article-back" onclick="backToBlog()">← Retour au blog</a>
+    <h1>L'espace entre le stimulus et la réponse</h1>
+    <div class="blog-meta">Décembre 2024 · 4 min de lecture · Réflexion</div>
+    <p>Il y a une citation qu'on attribue souvent à Viktor Frankl (même si son origine exacte est débattue) : « Entre le stimulus et la réponse, il y a un espace. Dans cet espace réside notre pouvoir de choisir notre réponse. »</p>
+    <p>Cette idée me parle profondément, parce qu'elle résume une grande partie de ce que je fais — que ce soit en hypnose, en méditation, ou dans les cercles d'hommes.</p>
+    <h2>Qu'est-ce que cet espace ?</h2>
+    <p>C'est le moment entre ce qui vous arrive et votre réaction automatique. Quelqu'un vous fait une remarque — et avant même d'avoir réfléchi, vous êtes déjà en colère, ou blessé, ou sur la défensive. L'espace, c'est ce moment infime entre les deux.</p>
+    <p>La méditation élargit cet espace par la pratique de l'observation. L'hypnose y travaille par d'autres voies — en allant toucher les mécanismes profonds qui fabriquent ces réactions automatiques.</p>
+    <h2>Et ça change tout</h2>
+    <p>Quand l'espace s'élargit, même un peu, tout change. Vous ne réagissez plus — vous répondez. Vous ne subissez plus — vous choisissez. C'est subtil, mais c'est immense.</p>
+  </div>
+
+  <footer>
+    <span>© 2025 Galaad Astier — Besançon</span>
+    <span><a href="tel:0640641871">06 40 64 18 71</a> &nbsp;·&nbsp; <a href="mailto:astiergalaad@gmail.com">astiergalaad@gmail.com</a></span>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE À PROPOS
+══════════════════════════════════════ -->
+<div id="page-apropos" class="page">
+
+  <div class="apropos-hero">
+    <div class="apropos-photo">
+      <img src="images/portrait-full.jpeg" alt="Galaad Astier, praticien en hypnose à Besançon">
+      <div class="apropos-photo-caption">
+        <p>"Je suis convaincu que chacun porte en lui les ressources dont il a besoin. Mon travail, c'est d'aider à les retrouver."</p>
+      </div>
+    </div>
+    <div class="apropos-text">
+      <span class="eyebrow">À propos</span>
+      <h1>Galaad Astier —<br>praticien en <em>hypnose.</em></h1>
+
+      <p>J'ai commencé à méditer à 18 ans, dans la tradition bouddhiste. Je cherchais quelque chose — une façon d'être au monde qui tienne. Quelques années plus tard, un accident de vie a changé mon rapport au corps, au temps, et à ce que je croyais savoir de moi. Ça a été un tournant, pas toujours confortable, mais profondément formateur.</p>
+
+      <p>Je me suis formé au processwork à Londres, puis à l'hypnose éricksonienne à l'ARCHE. J'ai pratiqué le sport de haut niveau, facilité des cercles d'hommes, et fait pas mal de détours avant d'arriver ici. Tout ça m'a appris une chose : la vulnérabilité n'est pas un problème à régler — c'est souvent la porte d'entrée vers ce qui compte.</p>
+
+      <p>Ce qui m'importe dans mon travail, c'est de ne pas imposer une direction. Vous êtes l'expert de votre vie — pas moi. Je suis là pour ouvrir un espace, pas pour le remplir.</p>
+
+      <p>Je reçois à Besançon, place du Maréchal de Lattre de Tassigny, dans un cabinet calme et accueillant. Et en ligne pour ceux qui ne peuvent pas se déplacer.</p>
+
+      <div class="apropos-valeurs">
+        <div class="valeur">
+          <div class="valeur-dash"></div>
+          <p class="valeur-text"><strong>Ancré, pas rigide.</strong> J'ai une approche structurée, mais je l'adapte entièrement à qui vous êtes et à ce que vous traversez.</p>
+        </div>
+        <div class="valeur">
+          <div class="valeur-dash"></div>
+          <p class="valeur-text"><strong>Direct, pas directif.</strong> Je dis ce que je vois, je pose des questions franches — mais c'est toujours vous qui décidez de la suite.</p>
+        </div>
+        <div class="valeur">
+          <div class="valeur-dash"></div>
+          <p class="valeur-text"><strong>Expérimentateur.</strong> Je crois plus à ce qu'on expérimente qu'à ce qu'on comprend intellectuellement. On essaie, on voit ce qui se passe, on ajuste.</p>
+        </div>
+        <div class="valeur">
+          <div class="valeur-dash"></div>
+          <p class="valeur-text"><strong>La joie comme boussole.</strong> Ce n'est pas parce que le travail intérieur est sérieux qu'il doit être lourd. Il y a de la légèreté possible, même dans ce qui est difficile.</p>
+        </div>
+      </div>
+
+      <div class="certification">
+        <img src="images/arche-logo.jpg" alt="Logo ARCHE Formation">
+        <div class="certification-text">
+          Praticien certifié de l'ARCHE — Académie de Recherche et de Connaissances en Hypnose Ericksonienne.<br>
+          L'une des écoles de référence en Europe pour l'hypnose d'accompagnement.
+        </div>
+      </div>
+
+      <a class="btn-primary" onclick="showPage('contact')" style="margin-top: 2rem; display: inline-block;">Prendre contact →</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2025 Galaad Astier — Besançon</span>
+    <span><a href="tel:0640641871">06 40 64 18 71</a> &nbsp;·&nbsp; <a href="mailto:astiergalaad@gmail.com">astiergalaad@gmail.com</a></span>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE CONTACT
+══════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="contact-page">
+    <div class="contact-text">
+      <span class="eyebrow">Contact</span>
+      <h1>On peut d'abord<br>se <em>parler.</em></h1>
+      <p>Avant de prendre rendez-vous, un appel de 20 minutes suffit. Vous posez vos questions, je vous explique comment je travaille. Et vous décidez ensuite, librement.</p>
+      <p>Que ce soit pour une séance individuelle, un atelier de méditation ou un cercle d'hommes — je réponds en général dans la journée.</p>
+
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <span class="contact-info-label">Téléphone</span>
+          <span class="contact-info-val"><a href="tel:0640641871">06 40 64 18 71</a></span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">Email</span>
+          <span class="contact-info-val"><a href="mailto:astiergalaad@gmail.com">astiergalaad@gmail.com</a></span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">Cabinet</span>
+          <span class="contact-info-val">4 Pl. du Maréchal de Lattre de Tassigny, 25000 Besançon</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">En ligne</span>
+          <span class="contact-info-val">Séances disponibles à distance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-area">
+      <h2>Envoyez-moi un message</h2>
+      <p class="sub">Je vous réponds sous 24h, en général bien moins.</p>
+
+      <div class="form-group">
+        <label for="contact-name">Votre prénom</label>
+        <input type="text" id="contact-name" placeholder="Marie">
+      </div>
+      <div class="form-group">
+        <label for="contact-email">Votre email</label>
+        <input type="email" id="contact-email" placeholder="marie@exemple.fr">
+      </div>
+      <div class="form-group">
+        <label for="contact-sujet">Ce qui vous amène</label>
+        <select id="contact-sujet">
+          <option value="">Choisir…</option>
+          <option value="Une séance d'hypnose">Une séance d'hypnose</option>
+          <option value="Le pack Traversée (3 séances)">Le pack Traversée (3 séances)</option>
+          <option value="Un atelier de méditation">Un atelier de méditation</option>
+          <option value="Un cercle d'hommes">Un cercle d'hommes</option>
+          <option value="Je ne suis pas encore sûr">Je ne suis pas encore sûr</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="contact-message">Votre message (optionnel)</label>
+        <textarea id="contact-message" placeholder="Dites-moi ce qui vous amène, même si c'est flou…"></textarea>
+      </div>
+      <a class="btn-primary" style="margin-top: 0.5rem; display: inline-block;" onclick="sendContact()">Envoyer →</a>
+
+      <!-- Calendly section -->
+      <div class="calendly-section">
+        <h3>Réserver une séance d'hypnose</h3>
+        <p class="sub">Réservez directement votre rendez-vous en ligne</p>
+        <a class="btn-calendly" href="https://calendly.com/astiergalaad" target="_blank" rel="noopener">📅 Voir les disponibilités →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2025 Galaad Astier — Besançon</span>
+    <span>Certifié ARCHE — Hypnose Ericksonienne</span>
+  </footer>
+</div>
+
+<script>
+// ─── Navigation ───
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) {
+    page.classList.add('active');
+    if (id === 'blog') {
+      backToBlog();
+    }
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navLink = document.getElementById('nav-' + id);
+  if (navLink) navLink.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ─── Mobile menu ───
+function toggleMobile() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// ─── FAQ accordion ───
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ─── Blog ───
+function showArticle(articleId) {
+  document.getElementById('blog-listing').style.display = 'none';
+  document.querySelectorAll('.blog-article').forEach(a => a.style.display = 'none');
+  const article = document.getElementById(articleId);
+  if (article) article.style.display = 'block';
+  window.scrollTo(0, 0);
+}
+function backToBlog() {
+  document.querySelectorAll('.blog-article').forEach(a => a.style.display = 'none');
+  document.getElementById('blog-listing').style.display = 'grid';
+}
+
+// ─── Contact form → mailto ───
+function sendContact() {
+  const name = document.getElementById('contact-name').value;
+  const email = document.getElementById('contact-email').value;
+  const sujet = document.getElementById('contact-sujet').value;
+  const message = document.getElementById('contact-message').value;
+
+  const subject = encodeURIComponent('Prise de contact — ' + (sujet || 'Demande générale'));
+  const body = encodeURIComponent(
+    'Bonjour Galaad,\n\n' +
+    'Je m\'appelle ' + (name || '[Prénom]') + '.\n' +
+    (sujet ? 'Je vous contacte pour : ' + sujet + '.\n' : '') +
+    (message ? '\n' + message + '\n' : '') +
+    '\nMon email : ' + (email || '[non renseigné]') +
+    '\n\nCordialement,\n' + (name || '')
+  );
+
+  window.location.href = 'mailto:astiergalaad@gmail.com?subject=' + subject + '&body=' + body;
+}
+
+// ─── Newsletter ───
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletter-email').value;
+  const msg = document.getElementById('newsletter-msg');
+  if (!email || !email.includes('@')) {
+    msg.textContent = 'Veuillez entrer une adresse email valide.';
+    msg.style.color = 'var(--warm)';
+    msg.style.display = 'block';
+    return;
+  }
+  const subject = encodeURIComponent('Inscription newsletter');
+  const body = encodeURIComponent('Bonjour Galaad,\n\nJe souhaite m\'inscrire à votre newsletter.\n\nMon email : ' + email + '\n\nCordialement');
+  window.location.href = 'mailto:astiergalaad@gmail.com?subject=' + subject + '&body=' + body;
+  
+  msg.textContent = 'Merci ! Votre demande d\'inscription a été envoyée.';
+  msg.style.color = 'var(--teal-mid)';
+  msg.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
